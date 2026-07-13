@@ -7,6 +7,7 @@ import { Ticker }       from './components/Ticker';
 import { Styles }       from './components/Styles';
 import { Authority }    from './components/Authority';
 import { Portfolio }    from './components/Portfolio';
+import { Flashes }      from './components/Flashes';
 import { Process }      from './components/Process';
 import { Testimonials } from './components/Testimonials';
 import { FAQ }          from './components/FAQ';
@@ -18,8 +19,9 @@ function App() {
   const [isICPOpen, setIsICPOpen]       = useState(false);
   const [selectedStyle, setSelectedStyle] = useState('');
   const [selectedTipo, setSelectedTipo]   = useState('');
+  const [selectedIdeia, setSelectedIdeia] = useState('');
 
-  const openICP = (style = '', tipo = '') => {
+  const openICP = (style = '', tipo = '', ideia = '') => {
     setSelectedStyle(style);
     // Se vier de um card de tatuagem vs piercing
     setSelectedTipo(
@@ -29,6 +31,7 @@ function App() {
         ? 'Piercing'
         : tipo
     );
+    setSelectedIdeia(ideia);
     setIsICPOpen(true);
   };
   const closeICP = () => setIsICPOpen(false);
@@ -43,6 +46,7 @@ function App() {
         <Styles       onOpenICP={(style) => openICP(style)} />
         <Authority />
         <Portfolio />
+        <Flashes      onOpenICP={(style, tipo, ideia) => openICP(style, tipo, ideia)} />
         <Process />
         <Testimonials />
         <FAQ />
@@ -72,6 +76,7 @@ function App() {
         onClose={closeICP}
         initialStyle={selectedStyle}
         initialTipo={selectedTipo}
+        initialIdeia={selectedIdeia}
       />
     </div>
   );

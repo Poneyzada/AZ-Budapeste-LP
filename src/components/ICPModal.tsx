@@ -7,12 +7,13 @@ interface ICPModalProps {
   onClose: () => void;
   initialStyle?: string;
   initialTipo?: string;
+  initialIdeia?: string;
 }
 
 const TIPOS = ['Tatuagem', 'Piercing'];
 const ESTILOS = ['Fine Line', 'Blackwork', 'Realismo', 'Outro'];
 
-export const ICPModal: React.FC<ICPModalProps> = ({ isOpen, onClose, initialStyle = '', initialTipo = '' }) => {
+export const ICPModal: React.FC<ICPModalProps> = ({ isOpen, onClose, initialStyle = '', initialTipo = '', initialIdeia = '' }) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     nome: '',
@@ -20,7 +21,7 @@ export const ICPModal: React.FC<ICPModalProps> = ({ isOpen, onClose, initialStyl
     tipo: initialTipo,
     estilo: initialStyle,
     local: '',
-    ideia: '',
+    ideia: initialIdeia,
   });
 
   // Sync pre-selections when modal opens with a specific style
@@ -30,10 +31,11 @@ export const ICPModal: React.FC<ICPModalProps> = ({ isOpen, onClose, initialStyl
         ...prev,
         tipo: initialTipo || prev.tipo,
         estilo: initialStyle || prev.estilo,
+        ideia: initialIdeia || prev.ideia,
       }));
       setStep(1);
     }
-  }, [isOpen, initialStyle, initialTipo]);
+  }, [isOpen, initialStyle, initialTipo, initialIdeia]);
 
   const set = (key: string, val: string) =>
     setFormData((prev) => ({ ...prev, [key]: val }));
