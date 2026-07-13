@@ -15,7 +15,7 @@ const links = [
 
 export const Footer: React.FC<FooterProps> = ({ onOpenICP }) => {
   return (
-    <footer className="py-20 md:py-28 bg-black px-6 border-t border-white/[0.05]">
+    <footer className="py-12 md:py-20 bg-black px-6 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
 
         {/* Top row */}

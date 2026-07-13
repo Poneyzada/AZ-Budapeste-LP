@@ -30,7 +30,7 @@ const steps = [
 
 export const Process: React.FC = () => {
   return (
-    <section id="processo" className="py-28 md:py-40 bg-black px-6 border-t border-white/[0.05]">
+    <section id="processo" className="py-16 md:py-28 bg-black px-6 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}

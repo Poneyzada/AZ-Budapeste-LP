@@ -25,7 +25,7 @@ const testimonials = [
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-28 md:py-40 bg-black px-6 border-t border-white/[0.05]">
+    <section className="py-16 md:py-28 bg-black px-6 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}

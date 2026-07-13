@@ -44,9 +44,9 @@ function App() {
         <Hero         onOpenICP={openICP} />
         <Ticker />
         <Styles       onOpenICP={(style) => openICP(style)} />
+        <Flashes      onOpenICP={(style, tipo, ideia) => openICP(style, tipo, ideia)} />
         <Authority />
         <Portfolio />
-        <Flashes      onOpenICP={(style, tipo, ideia) => openICP(style, tipo, ideia)} />
         <Process />
         <Testimonials />
         <FAQ />

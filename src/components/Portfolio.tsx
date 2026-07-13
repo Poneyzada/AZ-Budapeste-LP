@@ -13,7 +13,7 @@ const works = [
 
 export const Portfolio: React.FC = () => {
   return (
-    <section id="portfolio" className="py-28 md:py-40 bg-black px-6 border-t border-white/[0.05]">
+    <section id="portfolio" className="py-16 md:py-28 bg-black px-6 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}

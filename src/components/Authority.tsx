@@ -52,7 +52,7 @@ export const Authority: React.FC = () => {
   }, []);
 
   return (
-    <section id="authority" className="py-28 md:py-40 bg-black relative overflow-hidden px-6 border-t border-white/[0.05]">
+    <section id="authority" className="py-16 md:py-28 bg-black relative overflow-hidden px-6 border-t border-white/[0.05]">
       <div className="max-w-7xl mx-auto">
 
         {/* Stats row */}

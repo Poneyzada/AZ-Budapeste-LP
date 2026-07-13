@@ -41,7 +41,7 @@ export const FAQ: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-28 md:py-40 bg-black px-6 border-t border-white/[0.05]">
+    <section id="faq" className="py-16 md:py-28 bg-black px-6 border-t border-white/[0.05]">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}

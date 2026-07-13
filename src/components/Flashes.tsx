@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Image as ImageIcon } from 'lucide-react';
 
@@ -45,8 +45,44 @@ const flashes = [
 ];
 
 export const Flashes: React.FC<FlashesProps> = ({ onOpenICP }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+  const [dragged, setDragged] = useState(false);
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (!scrollRef.current) return;
+    setIsDragging(true);
+    setDragged(false);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const onMouseLeave = () => {
+    setIsDragging(false);
+  };
+
+  const onMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    setDragged(true);
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleCardClick = (flash: any) => {
+    if (dragged) return;
+    onOpenICP(flash.style, 'Tatuagem', `Gostaria de agendar o Flash: ${flash.title}`);
+  };
+
   return (
-    <section className="py-24 bg-zinc-950 relative overflow-hidden" id="flashes">
+    <section className="py-16 md:py-24 bg-zinc-950 relative overflow-hidden" id="flashes">
       {/* Elementos de background */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-white/[0.03] rounded-full blur-[80px] pointer-events-none" />
@@ -74,7 +110,15 @@ export const Flashes: React.FC<FlashesProps> = ({ onOpenICP }) => {
 
         {/* Carousel Container */}
         <div className="relative -mx-6 px-6 lg:mx-0 lg:px-0">
-          <div className="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x snap-mandatory hide-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          <div 
+            ref={scrollRef}
+            onMouseDown={onMouseDown}
+            onMouseLeave={onMouseLeave}
+            onMouseUp={onMouseUp}
+            onMouseMove={onMouseMove}
+            className={`flex overflow-x-auto gap-6 pb-12 pt-4 hide-scrollbar ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-mandatory'}`} 
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
             {flashes.map((flash, index) => (
               <motion.div
                 key={flash.id}
@@ -82,8 +126,8 @@ export const Flashes: React.FC<FlashesProps> = ({ onOpenICP }) => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="min-w-[280px] w-[280px] md:min-w-[320px] md:w-[320px] flex-shrink-0 snap-start group cursor-pointer"
-                onClick={() => onOpenICP(flash.style, 'Tatuagem', `Gostaria de agendar o Flash: ${flash.title}`)}
+                className="min-w-[280px] w-[280px] md:min-w-[320px] md:w-[320px] flex-shrink-0 snap-start group"
+                onClick={() => handleCardClick(flash)}
               >
                 {/* Image Container */}
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden mb-6 bg-white/[0.02] border border-white/[0.05]">

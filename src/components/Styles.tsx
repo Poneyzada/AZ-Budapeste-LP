@@ -56,7 +56,7 @@ const cardVariants = {
 
 export const Styles: React.FC<StylesProps> = ({ onOpenICP }) => {
   return (
-    <section id="estilos" className="py-28 md:py-40 bg-black px-6">
+    <section id="estilos" className="py-16 md:py-28 bg-black px-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-6">
