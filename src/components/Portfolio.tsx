@@ -29,7 +29,7 @@ export const Portfolio: React.FC = () => {
           </div>
 
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/azbudapeste?igsh=MWRhb2Rucmk0YjN6Zg=="
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-6 py-3.5 border border-white/20 rounded-full text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-white hover:border-white/50 transition-all duration-300 group self-start md:self-auto"

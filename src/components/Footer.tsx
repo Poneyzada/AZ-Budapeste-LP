@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenICP }) => {
               Contato
             </p>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/azbudapeste?igsh=MWRhb2Rucmk0YjN6Zg=="
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors"
